@@ -21,20 +21,20 @@
       <div class="nav-center">
         <div class="nav-header">
           <a href="index.html" class="nav-logo">
-            <img src="./assets/logo.png" alt="logo" />
+            <img src="./assets/logo.png" alt="logo" height="150px"/>
           </a>
           <button class="nav-btn btn">
             <i class="fas fa-align-justify"></i>
           </button>
         </div>
         <div class="nav-links">
-          <a href="index.html" class="nav-link"> home </a>
-          <a href="about.html" class="nav-link"> about </a>
-          <a href="tags.html" class="nav-link"> tags </a>
-          <a href="recipies.html" class="nav-link"> recipes </a>     
+          <a href="index.html" class="nav-link"> HOME </a>
+          <a href="about.html" class="nav-link"> ABOUT </a>
+          <a href="tags.html" class="nav-link"> TAGS </a>
+          <a href="recipies.html" class="nav-link"> RECIPIES </a>     
 
           <div class="nav-link contact-link">
-            <a href="contact.html" class="btn"> contact </a>
+            <a href="contact.html" class="btn"> CONTACT </a>
           </div>
         </div>
       </div>
@@ -46,8 +46,6 @@
       <header class="hero">
         <div class="hero-container">
           <div class="hero-text">
-            <h1>BUN KEBAB</h1>
-            <h4>Khana nahi hai, just recipes...</h4>
           </div>
         </div>
       </header>
@@ -55,14 +53,14 @@
       <section class="recipes-container">
         <!-- tag container -->
         <div class="tags-container">
-          <h4>recipes</h4>
-          <div class="tags-list">
+          <h4>Recipes</h4>
+          <div class="tags-list" id="tags-list">
             <a href="tag-template-chicken.html">Chicken</a>
             <a href="tag-template-beef.html">Beef</a>
             <a href="tag-template-fast-food.html">Fast food</a>
           </div>
         </div>
-        <!-- end of tag container -->
+                <!-- end of tag container -->
         <!-- recipes list -->
         <div class="recipes-list">
           <!-- single recipe -->
@@ -175,8 +173,8 @@
               <label for="recipe-image">Recipe Image URL:</label>
               <input type="text" id="recipe-image" placeholder="Enter image URL" required>
         
-              <label for="recipe-description">Description:</label>
-              <textarea id="recipe-description" placeholder="Enter recipe description" rows="4" required></textarea>
+              <label for="recipe-description">Preparation time and cook time:</label>
+              <textarea id="recipe-description" placeholder="Prep : 15-20 min | Cook : 2-3 hr" rows="4" required></textarea>
         
               <button type="submit">Save Recipe</button>
             </form>
