@@ -1,11 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Montserrat&display=swap');
+
 *,
 ::after,
 ::before {
   box-sizing: border-box;
 }
 /* fonts */
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Montserrat&display=swap');
 html {
   font-size: 100%;
 } /*16px*/
@@ -594,6 +594,7 @@ Recipes
   min-width: 0;
   width: 100%;
   max-width: 100%;
+  grid-column: 1 / -1;
 }
 
 .recipe-tools,
@@ -694,10 +695,12 @@ Recipes
 @media screen and (min-width: 992px) {
   .recipes-container {
     grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas: "toolbar toolbar" "tags list";
     gap: 1rem;
   }
   .recipes-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-area: list;
   }
   .recipe {
     min-width: 0;
@@ -708,7 +711,14 @@ Recipes
   }
   .tags-container {
     order: 0;
+    grid-area: tags;
     /* background: blue; */
+  }
+  .recipes-toolbar {
+    grid-area: toolbar;
+  }
+  .empty-state {
+    grid-area: list;
   }
   .tags-list {
     display: grid;
