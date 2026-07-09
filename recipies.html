@@ -54,6 +54,10 @@
         </div>
         <!-- end of tag container -->
         <!-- recipes list -->
+        <div class="recipes-toolbar">
+          <input type="search" class="recipe-search" placeholder="Search recipes..." aria-label="Search recipes" />
+        </div>
+        <p class="empty-state" hidden>No recipes found.</p>
         <div class="recipes-list">
           <!-- single recipe -->
           <a href="chicken-biryani.html" class="recipe">
@@ -159,15 +163,10 @@
       </section>
     </main>
     <!-- end of main -->
-        </div>
-        <!-- end of recipes list -->
-      </section>
-    </main>
-    <!-- end of main -->
     <!-- footer -->
     <footer class="page-footer">
       <p>
-        Built by <a href="#"> Daniyal, Rafay And Muiz.</a>
+        Built by <a href="#"> Daniyal, Rafay And Muiz.</a> <span id="date"></span>
       </p>
     </footer>
     <script src="./js/app.js"></script>
