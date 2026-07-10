@@ -1088,7 +1088,9 @@ body {
 /* Recipe Card */
 .recipe-card {
   padding: 0;
-  width: 100%;
+  flex: 1 1 260px;
+  min-width: 220px;
+  max-width: 340px;
   cursor: pointer;
   text-align: left;
   overflow: hidden;
