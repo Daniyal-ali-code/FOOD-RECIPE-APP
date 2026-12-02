@@ -78,7 +78,14 @@ const customRecipesKey = 'custom-recipes'
 
 const loadCustomRecipes = () => {
   try {
-    return JSON.parse(localStorage.getItem(customRecipesKey)) || []
+    const saved = JSON.parse(localStorage.getItem(customRecipesKey) || '[]')
+    if (!Array.isArray(saved)) return []
+    return saved.filter((recipe) =>
+      recipe &&
+      typeof recipe.title === 'string' &&
+      typeof recipe.description === 'string' &&
+      typeof recipe.imageUrl === 'string'
+    )
   } catch {
     return []
   }
@@ -92,22 +99,41 @@ const renderCustomRecipes = () => {
   if (!recipeContainer) return
 
   const recipes = loadCustomRecipes()
-  recipeContainer.innerHTML = ''
+  recipeContainer.replaceChildren()
 
   if (recipes.length === 0) {
-    recipeContainer.innerHTML = '<p class="empty-state">No custom recipes yet.</p>'
+    const emptyMessage = document.createElement('p')
+    emptyMessage.className = 'empty-state'
+    emptyMessage.textContent = 'No custom recipes yet.'
+    recipeContainer.appendChild(emptyMessage)
     return
   }
 
   recipes.forEach((recipe) => {
-    const card = document.createElement('a')
-    card.href = '#'
+    const card = document.createElement('article')
     card.className = 'recipe recipe-card'
-    card.innerHTML = `
-      <img src="${recipe.imageUrl}" alt="${recipe.title}" class="img recipe-img" />
-      <h5>${recipe.title}</h5>
-      <p>${recipe.description}</p>
-    `
+
+    const image = document.createElement('img')
+    const heading = document.createElement('h5')
+    const description = document.createElement('p')
+
+    try {
+      const imageUrl = new URL(recipe.imageUrl, window.location.href)
+      if (imageUrl.protocol === 'http:' || imageUrl.protocol === 'https:') {
+        image.src = imageUrl.href
+      } else {
+        image.hidden = true
+      }
+    } catch {
+      image.hidden = true
+    }
+
+    image.alt = recipe.title
+    image.className = 'img recipe-img'
+    heading.textContent = recipe.title
+    description.textContent = recipe.description
+
+    card.append(image, heading, description)
     recipeContainer.appendChild(card)
   })
 }
